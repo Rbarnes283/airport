@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyWings | Check in</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b5cff' d='M6 36l52-20-8 18 8 18-52-16z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 36L58 16L50 34L58 52L6 36Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">SkyWings</span>
+      </a>
+      <nav class="nav">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a class="is-current" href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><span class="icon">☀</span></button>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1 class="page-title">Check in</h1>
+        <p class="sub">Airlines typically let you check in online and in-app. This is a demo flow. :contentReference[oaicite:2]{index=2}</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Find your trip</h2>
+          <form id="checkinForm" class="booking-form">
+            <div class="row">
+              <label class="field">
+                <span class="label">Confirmation code</span>
+                <input id="conf" type="text" placeholder="e.g., AB12CD" maxlength="6" />
+              </label>
+              <label class="field">
+                <span class="label">First name</span>
+                <input id="firstName" type="text" placeholder="First name" />
+              </label>
+            </div>
+            <div class="row">
+              <label class="field">
+                <span class="label">Last name</span>
+                <input id="lastName" type="text" placeholder="Last name" />
+              </label>
+            </div>
+            <div class="row actions">
+              <button class="btn btn-primary btn-block" type="submit">Check in →</button>
+              <p class="hint">Demo: it will generate a “boarding pass” preview.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Boarding pass</h2>
+          <div id="boardingPass" class="boarding empty">
+            <p>No check-in yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SkyWings</span>
+    </div>
+  </footer>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

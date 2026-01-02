@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyWings | Help</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b5cff' d='M6 36l52-20-8 18 8 18-52-16z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 36L58 16L50 34L58 52L6 36Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">SkyWings</span>
+      </a>
+      <nav class="nav">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a class="is-current" href="./help.html">Help</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><span class="icon">☀</span></button>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1 class="page-title">Help center</h1>
+        <p class="sub">Quick answers for bookings, changes, bags, and more. :contentReference[oaicite:3]{index=3}</p>
+      </div>
+
+      <div class="grid-2">
+        <section class="card" id="faq">
+          <h2 class="card-title">FAQ</h2>
+
+          <details class="faq">
+            <summary>How do demo searches work?</summary>
+            <p>This project is a front-end UI demo. It shows sample results and saves recent searches locally.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can I turn this into a real booking site?</summary>
+            <p>Yes—next step is connecting a real flights API, payments, and user accounts. I can help you build that too.</p>
+          </details>
+
+          <details class="faq">
+            <summary>How do I add real images?</summary>
+            <p>Add images into <code>/assets/img</code> and update the CSS hero background, or swap card backgrounds.</p>
+          </details>
+        </section>
+
+        <section class="card" id="contact">
+          <h2 class="card-title">Contact</h2>
+          <p class="sub">Demo contact form (no email sending yet).</p>
+
+          <form id="contactForm" class="booking-form">
+            <div class="row">
+              <label class="field">
+                <span class="label">Name</span>
+                <input id="cName" type="text" required placeholder="Your name" />
+              </label>
+              <label class="field">
+                <span class="label">Email</span>
+                <input id="cEmail" type="email" required placeholder="you@email.com" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Message</span>
+                <textarea id="cMsg" rows="5" required placeholder="How can we help?"></textarea>
+              </label>
+            </div>
+
+            <div class="row actions">
+              <button class="btn btn-primary btn-block" type="submit">Send message →</button>
+              <p class="hint" id="contactHint"></p>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="card section" id="terms">
+        <h2 class="card-title">Terms (demo)</h2>
+        <p>This is a portfolio UI and does not sell real travel.</p>
+      </section>
+
+      <section class="card section" id="privacy">
+        <h2 class="card-title">Privacy (demo)</h2>
+        <p>This site stores “recent searches” in your browser localStorage only.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SkyWings</span>
+    </div>
+  </footer>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

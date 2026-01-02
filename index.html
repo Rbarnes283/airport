@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyWings | Book flights, deals, and trips</title>
+  <meta name="description" content="Book flights, find deals, manage trips, and check in with SkyWings." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b5cff' d='M6 36l52-20-8 18 8 18-52-16z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- Top announcement -->
+  <div class="topbar" role="region" aria-label="Announcements">
+    <div class="container topbar-inner">
+      <span class="badge">NEW</span>
+      <span>Member perks: faster check-in, price alerts, and exclusive deals.</span>
+      <a class="topbar-link" href="./deals.html">Explore deals</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="SkyWings Home">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- simple svg mark -->
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 36L58 16L50 34L58 52L6 36Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">SkyWings</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span class="icon" aria-hidden="true">☀</span>
+        </button>
+        <a class="btn btn-ghost" href="./help.html">Sign in</a>
+        <a class="btn btn-primary" href="./flights.html">Book</a>
+
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+        <div class="mobile-cta">
+          <a class="btn btn-ghost" href="./help.html">Sign in</a>
+          <a class="btn btn-primary" href="./flights.html">Book</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Book smarter. Fly smoother.</h1>
+          <p>
+            Search flights, grab deals, and manage your trip in one clean, modern experience.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="pill">
+              <span class="pill-dot"></span>
+              No hidden “demo” fees
+            </div>
+            <div class="pill">
+              <span class="pill-dot"></span>
+              Easy changes & credits
+            </div>
+            <div class="pill">
+              <span class="pill-dot"></span>
+              Fast mobile check-in
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking widget -->
+        <div class="card booking" aria-label="Booking widget">
+          <div class="tabs" role="tablist" aria-label="Booking type">
+            <button class="tab is-active" type="button" data-tab="flights" role="tab" aria-selected="true">Flights</button>
+            <button class="tab" type="button" data-tab="hotels" role="tab" aria-selected="false">Hotels</button>
+            <button class="tab" type="button" data-tab="cars" role="tab" aria-selected="false">Cars</button>
+            <button class="tab" type="button" data-tab="vacations" role="tab" aria-selected="false">Vacations</button>
+          </div>
+
+          <form class="booking-form" id="bookingForm">
+            <div class="row">
+              <label class="field">
+                <span class="label">Trip</span>
+                <select name="tripType" id="tripType">
+                  <option value="roundtrip" selected>Round trip</option>
+                  <option value="oneway">One way</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Passengers</span>
+                <div class="stepper" data-stepper>
+                  <button type="button" class="stepper-btn" data-step="-1" aria-label="Decrease passengers">−</button>
+                  <input type="text" name="passengers" id="passengers" value="1" inputmode="numeric" aria-label="Passengers" />
+                  <button type="button" class="stepper-btn" data-step="1" aria-label="Increase passengers">+</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">From</span>
+                <input name="from" id="from" type="text" placeholder="City or airport (e.g., HOU)" autocomplete="off" />
+              </label>
+
+              <button class="swap" type="button" id="swapBtn" aria-label="Swap origin and destination" title="Swap">
+                ⇄
+              </button>
+
+              <label class="field">
+                <span class="label">To</span>
+                <input name="to" id="to" type="text" placeholder="City or airport (e.g., LAX)" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Depart</span>
+                <input name="depart" id="depart" type="date" />
+              </label>
+
+              <label class="field" id="returnField">
+                <span class="label">Return</span>
+                <input name="return" id="returnDate" type="date" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Promo code (optional)</span>
+                <input name="promo" id="promo" type="text" placeholder="e.g., SAVE20" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="row actions">
+              <button class="btn btn-primary btn-block" type="submit">
+                Search
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="hint">Tip: try “MDW” to “LGA” and pick dates.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="hero-bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- Deals -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Today’s top deals</h2>
+          <a class="link" href="./deals.html">View all deals →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="deal card">
+            <div class="deal-top">
+              <span class="tag">Popular</span>
+              <span class="price">from <strong>$59</strong></span>
+            </div>
+            <h3>Weekend getaway</h3>
+            <p>Quick hops to your favorite cities. Limited seats.</p>
+            <div class="deal-meta">
+              <span>One-way</span>
+              <span>•</span>
+              <span>Limited routes</span>
+            </div>
+          </article>
+
+          <article class="deal card">
+            <div class="deal-top">
+              <span class="tag tag-outline">Member</span>
+              <span class="price">save <strong>15%</strong></span>
+            </div>
+            <h3>Member-only flash deal</h3>
+            <p>Sign in to unlock exclusive pricing and perks.</p>
+            <div class="deal-meta">
+              <span>Ends soon</span>
+              <span>•</span>
+              <span>Online only</span>
+            </div>
+          </article>
+
+          <article class="deal card">
+            <div class="deal-top">
+              <span class="tag tag-warn">Bundle</span>
+              <span class="price">up to <strong>$200</strong></span>
+            </div>
+            <h3>Flight + hotel bundles</h3>
+            <p>Save when you package your trip together.</p>
+            <div class="deal-meta">
+              <span>Flexible</span>
+              <span>•</span>
+              <span>Easy checkout</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utility cards -->
+    <section class="section muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Manage your trip</h2>
+          <p class="sub">Check in, track flights, and get support fast.</p>
+        </div>
+
+        <div class="grid-4">
+          <a class="mini card" href="./checkin.html">
+            <div class="mini-icon">⏱</div>
+            <div>
+              <h3>Check in</h3>
+              <p>Be ready in seconds.</p>
+            </div>
+          </a>
+
+          <a class="mini card" href="./help.html">
+            <div class="mini-icon">📍</div>
+            <div>
+              <h3>Flight status</h3>
+              <p>Arrivals & departures.</p>
+            </div>
+          </a>
+
+          <a class="mini card" href="./help.html">
+            <div class="mini-icon">🧳</div>
+            <div>
+              <h3>Bags</h3>
+              <p>Know before you go.</p>
+            </div>
+          </a>
+
+          <a class="mini card" href="./help.html">
+            <div class="mini-icon">💬</div>
+            <div>
+              <h3>Help center</h3>
+              <p>Answers that work.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section">
+      <div class="container">
+        <div class="cta card">
+          <div>
+            <h2>Get deal alerts</h2>
+            <p>Join our email list for price drops, weekend steals, and travel tips.</p>
+          </div>
+
+          <form class="newsletter" id="newsletterForm">
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 36L58 16L50 34L58 52L6 36Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">SkyWings</span>
+        </div>
+        <p class="footnote">A demo airline UI for your GitHub portfolio.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <a href="./help.html">Help center</a>
+        <a href="./help.html#contact">Contact</a>
+        <a href="./help.html#faq">FAQ</a>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <a href="./help.html#terms">Terms</a>
+        <a href="./help.html#privacy">Privacy</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SkyWings</span>
+      <span class="dot">•</span>
+      <span>Built with HTML/CSS/JS</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="resultsModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search results">
+    <div class="modal-overlay" data-close="true"></div>
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <h3>Demo results</h3>
+        <button class="icon-btn" type="button" data-close="true" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="resultsBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close="true">Close</button>
+        <a class="btn btn-primary" href="./flights.html">View flights page</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

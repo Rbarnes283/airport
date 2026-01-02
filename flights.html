@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyWings | Flights</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b5cff' d='M6 36l52-20-8 18 8 18-52-16z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 36L58 16L50 34L58 52L6 36Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">SkyWings</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="is-current" href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><span class="icon">☀</span></button>
+        <a class="btn btn-ghost" href="./help.html">Sign in</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="./flights.html">Flights</a>
+        <a href="./deals.html">Deals</a>
+        <a href="./checkin.html">Check in</a>
+        <a href="./help.html">Help</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1 class="page-title">Find flights</h1>
+        <p class="sub">This is a portfolio UI: searches show demo results (no real booking).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Search</h2>
+          <form class="booking-form" id="bookingForm">
+            <div class="row">
+              <label class="field">
+                <span class="label">Trip</span>
+                <select name="tripType" id="tripType">
+                  <option value="roundtrip" selected>Round trip</option>
+                  <option value="oneway">One way</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Passengers</span>
+                <div class="stepper" data-stepper>
+                  <button type="button" class="stepper-btn" data-step="-1">−</button>
+                  <input type="text" name="passengers" id="passengers" value="1" inputmode="numeric" />
+                  <button type="button" class="stepper-btn" data-step="1">+</button>
+                </div>
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">From</span>
+                <input name="from" id="from" type="text" placeholder="e.g., MDW" />
+              </label>
+
+              <button class="swap" type="button" id="swapBtn" aria-label="Swap">⇄</button>
+
+              <label class="field">
+                <span class="label">To</span>
+                <input name="to" id="to" type="text" placeholder="e.g., LGA" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span class="label">Depart</span>
+                <input name="depart" id="depart" type="date" />
+              </label>
+
+              <label class="field" id="returnField">
+                <span class="label">Return</span>
+                <input name="return" id="returnDate" type="date" />
+              </label>
+            </div>
+
+            <div class="row actions">
+              <button class="btn btn-primary btn-block" type="submit">Search flights →</button>
+              <p class="hint">We’ll also save your last search on this browser.</p>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Recent searches</h2>
+          <div id="recentSearches" class="recent"></div>
+
+          <hr class="divider" />
+
+          <h2 class="card-title">Why people like this UI</h2>
+          <ul class="list">
+            <li>Clean booking widget (like major airlines)</li>
+            <li>Responsive nav + mobile menu</li>
+            <li>Theme toggle + polished cards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SkyWings</span>
+      <span class="dot">•</span>
+      <a class="link" href="./index.html">Home</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="resultsModal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-overlay" data-close="true"></div>
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <h3>Demo results</h3>
+        <button class="icon-btn" type="button" data-close="true" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="resultsBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close="true">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
